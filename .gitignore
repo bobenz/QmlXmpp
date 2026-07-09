@@ -53,3 +53,6 @@ compile_commands.json
 *creator.user*
 
 *_qmlcache.qrc
+
+# qmake plugin output (source-anchored, see src/src.pro DESTDIR)
+/QmlXmpp/

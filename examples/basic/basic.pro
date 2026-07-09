@@ -17,8 +17,8 @@ SOURCES += main.cpp
 
 RESOURCES += qml.qrc
 
-# Where src/src.pro drops the built QmlXmpp plugin; picked up by Qt
-# Creator for code completion and can be exported at runtime via
-# QML2_IMPORT_PATH.
-QML_IMPORT_PATH  += $$OUT_PWD/../../QmlXmpp
-QML2_IMPORT_PATH += $$OUT_PWD/../../QmlXmpp
+# Where src/src.pro drops the built QmlXmpp plugin (source-tree anchored,
+# see DESTDIR in src/src.pro); picked up by Qt Creator for code completion
+# and can be exported at runtime via QML2_IMPORT_PATH.
+QML_IMPORT_PATH  += $$PWD/../../QmlXmpp
+QML2_IMPORT_PATH += $$PWD/../../QmlXmpp

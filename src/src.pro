@@ -23,7 +23,11 @@ CONFIG(release, debug|release) {
     unix:!macx: CONFIG += separate_debug_info
 }
 
-DESTDIR = $$OUT_PWD/../QmlXmpp
+# Anchored to the source tree (not OUT_PWD) so Debug and Release always
+# land in the exact same folder even when built from separate shadow
+# build directories (e.g. Qt Creator's default one-dir-per-kit/config
+# layout). Override with: qmake DESTDIR=C:/wherever
+isEmpty(DESTDIR): DESTDIR = $$PWD/../QmlXmpp
 
 # ---------------------------------------------------------------------
 # Optional features (mirrors WITH_OMEMO / WITH_CALL in CMakeLists.txt)
@@ -141,3 +145,26 @@ copy_qmldir.commands = \
     $(COPY_FILE) \"$$shell_path($$PWD/qmldir)\" \"$$shell_path($$DESTDIR/qmldir)\"
 QMAKE_EXTRA_TARGETS += copy_qmldir
 PRE_TARGETDEPS += $$copy_qmldir.target
+
+# ---------------------------------------------------------------------
+# Deploy: "nmake install" (or "make install") drops the module in its
+# own standalone folder rather than under Qt's own QML import tree, so
+# it stays off any app's default import path until you point at it
+# explicitly (e.g. via QML_IMPORT_PATH / QML2_IMPORT_PATH, or
+# QQmlEngine::addImportPath()).
+#
+# Default location is a sibling of the active Qt install, e.g.
+#   D:/Qt/6.10.3/msvc2022_64  ->  D:/Qt/QmlXmpp-qml/QmlXmpp
+# Override with: qmake QML_MODULE_ROOT=C:/wherever/you/want
+# ---------------------------------------------------------------------
+isEmpty(QML_MODULE_ROOT) {
+    QML_MODULE_ROOT = $$clean_path($$[QT_INSTALL_PREFIX]/../../QmlXmpp-qml)
+}
+QML_MODULE_DIR = $$QML_MODULE_ROOT/QmlXmpp
+
+target.path = $$QML_MODULE_DIR
+
+qmldir_install.files = qmldir
+qmldir_install.path  = $$QML_MODULE_DIR
+
+INSTALLS += target qmldir_install
