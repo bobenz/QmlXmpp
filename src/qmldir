@@ -1,0 +1,3 @@
+module QmlXmpp
+plugin qmlxmppplugin
+classname QmlXmppPlugin

@@ -1,0 +1,11 @@
+<RCC>
+    <qresource prefix="/QmlXmppExample">
+        <file>main.qml</file>
+        <file>LoginPage.qml</file>
+        <file>RosterPage.qml</file>
+        <file>ChatPage.qml</file>
+        <file>RoomsPage.qml</file>
+        <file>RoomChatPage.qml</file>
+        <file>TransfersPage.qml</file>
+    </qresource>
+</RCC>
